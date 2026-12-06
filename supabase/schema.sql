@@ -102,5 +102,24 @@ on conflict (id) do update set
  title=excluded.title, category=excluded.category, description=excluded.description,
  points=excluded.points, icon=excluded.icon, is_active=true;
 
--- Admin permissions must use trusted server-side app_metadata, never user_metadata.
+-- Trusted adult reviewer authorization is private and server-only.
+create schema if not exists stromxearn_private;
+revoke all on schema stromxearn_private from public, anon, authenticated;
+grant usage on schema stromxearn_private to service_role;
+create table if not exists stromxearn_private.reviewer_roles (
+  user_id uuid primary key references auth.users(id) on delete cascade,
+  enabled boolean not null default true,
+  created_at timestamptz not null default now()
+);
+alter table stromxearn_private.reviewer_roles enable row level security;
+revoke all on stromxearn_private.reviewer_roles from public, anon, authenticated;
+grant select, insert, update, delete on stromxearn_private.reviewer_roles to service_role;
+alter table public.stromxearn_submissions
+  add column if not exists reviewed_at timestamptz,
+  add column if not exists reviewed_by uuid references auth.users(id) on delete set null;
+create index if not exists stromxearn_submissions_status_created
+  on public.stromxearn_submissions (status, created_at asc);
+
 -- Never expose a service-role/secret key in browser code or source control.
+-- Do not insert reviewer_roles rows for child accounts. A trusted adult owner must
+-- explicitly authorize an adult reviewer through a secure server-side process.
