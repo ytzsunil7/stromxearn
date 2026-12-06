@@ -19,7 +19,7 @@ A mobile-first learning and creativity platform with Supabase authentication, se
 - PWA manifest, icon and service worker
 
 ## Not yet complete
-- The private submission endpoint is deployed, but the frontend form is not connected yet
+- Private practice submission form is connected to the deployed endpoint
 - Admin roles, trusted reviewer authorization, moderation console and audit trail are not implemented
 - No reviewer can mark submissions reviewed until trusted server-side admin access is configured
 - Supabase Auth Site URL / email redirect allowlist must be confirmed in the Dashboard
