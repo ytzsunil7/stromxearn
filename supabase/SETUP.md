@@ -29,7 +29,8 @@ If email confirmation is enabled, new members must verify their email before sig
 - Obvious URLs, email addresses, and phone-number-like strings are rejected.
 - Submissions are stored as `pending` and are visible only to their owner through RLS.
 - Browser clients have SELECT-only access. They cannot insert directly, edit, delete, change status, or award points.
-- The endpoint does not award points. The frontend has not yet been connected to this endpoint.
+- The endpoint does not award points. The practice dialog is connected to this endpoint and preserves the local draft after submission.
+- The History page shows the signed-in member's own submissions and pending/reviewed status.
 - Trusted reviewer roles and a moderation console are not yet configured.
 
 ## Security and age safety
