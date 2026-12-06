@@ -39,7 +39,7 @@ const SUPABASE_URL = 'https://wgznispjtqttdyuptyep.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_9csB00bYZjziw-FJTYfm3A_VJA3n0vA';
 const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
 const $ = id => document.getElementById(id);
-let session = null, isSignup = false, activeFilter = 'All', activities = [], completed = new Set(), history = [], selectedAnswer = null;
+let session = null, isSignup = false, activeFilter = 'All', activities = [], completed = new Set(), history = [], selectedAnswer = null, passwordRecoveryMode = false;
 let balance = 0;
 function message(text, bad=false){ $('authMessage').textContent=text; $('authMessage').style.color=bad?'#b54747':'#46785f'; }
 function setAuthMode(signup){
@@ -50,7 +50,7 @@ function setAuthMode(signup){
 }
 $('authMode').addEventListener('click',()=>setAuthMode(!isSignup));
 $('forgotPassword').addEventListener('click',async()=>{const email=$('email').value.trim();if(!email){message('Enter your email address first.',true);$('email').focus();return;}try{const {error}=await supabase.auth.resetPasswordForEmail(email,{redirectTo:'https://ytzsunil7.github.io/stromxearn/'});if(error)throw error;message('If this email has an account, a password reset link will be sent.');}catch(err){message(err.message||'Could not request a reset link.',true);}});
-$('saveNewPassword').addEventListener('click',async()=>{const password=$('newPassword').value;if(password.length<8){$('passwordRecoveryMessage').textContent='Use at least 8 characters.';return;}const button=$('saveNewPassword');button.disabled=true;try{const {error}=await supabase.auth.updateUser({password});if(error)throw error;$('passwordRecoveryMessage').textContent='Password updated successfully. Keep it private.';$('newPassword').value='';$('passwordRecovery').style.display='none';}catch(err){$('passwordRecoveryMessage').textContent=err.message||'Could not update password.';}finally{button.disabled=false;}});
+$('saveNewPassword').addEventListener('click',async()=>{const password=$('newPassword').value;if(password.length<8){$('passwordRecoveryMessage').textContent='Use at least 8 characters.';return;}const button=$('saveNewPassword');button.disabled=true;try{const {error}=await supabase.auth.updateUser({password});if(error)throw error;$('passwordRecoveryMessage').textContent='Password updated successfully. Keep it private.';$('newPassword').value='';$('passwordRecovery').style.display='none';passwordRecoveryMode=false;await refreshSession();}catch(err){$('passwordRecoveryMessage').textContent=err.message||'Could not update password.';}finally{button.disabled=false;}});
 $('saveProfile').addEventListener('click',async()=>{if(!session)return;const name=$('profileName').value.trim();if(name.length<1||name.length>40){$('profileMessage').textContent='Use a display name between 1 and 40 characters.';return;}const button=$('saveProfile');button.disabled=true;try{const {error}=await supabase.auth.updateUser({data:{display_name:name}});if(error)throw error;const {error:dbError}=await supabase.from('stromxearn_profiles').update({display_name:name,updated_at:new Date().toISOString()}).eq('id',session.user.id);if(dbError)throw dbError;$('profileMessage').textContent='Display name saved.';$('welcomeText').textContent='Welcome, '+name;}catch(err){$('profileMessage').textContent=err.message||'Could not save the name.';}finally{button.disabled=false;}});
 $('authToggle').addEventListener('click',()=>{$('authPanel').scrollIntoView({behavior:'smooth'});$('email').focus()});
 $('authForm').addEventListener('submit',async e=>{
@@ -71,10 +71,10 @@ $('authForm').addEventListener('submit',async e=>{
  finally {$('authSubmit').disabled=false; await refreshSession();}
 });
 $('signOut').addEventListener('click',async()=>{await supabase.auth.signOut();session=null;await refreshSession();message('You have signed out.');});
-supabase.auth.onAuthStateChange((event,newSession)=>{session=newSession;if(event==='PASSWORD_RECOVERY'){$('passwordRecovery').style.display='block';$('profileEditor').style.display='none';$('passwordRecoveryMessage').textContent='Enter a new password for your account.';}setTimeout(refreshSession,0);});
+supabase.auth.onAuthStateChange((event,newSession)=>{session=newSession;if(event==='PASSWORD_RECOVERY'){passwordRecoveryMode=true;$('passwordRecovery').style.display='block';$('profileEditor').style.display='none';$('passwordRecoveryMessage').textContent='Enter a new password for your account.';}setTimeout(refreshSession,0);});
 async function refreshSession(){
  const {data}=await supabase.auth.getSession(); session=data.session;
- const signed=!!session; $('authPanel').querySelector('form').style.display=signed?'none':'grid'; $('profileEditor').style.display=signed?'block':'none'; $('profileName').value=signed?(session.user.user_metadata?.display_name||'Member'):'';
+ const signed=!!session; $('authPanel').querySelector('form').style.display=signed?'none':'grid'; $('profileEditor').style.display=signed&&!passwordRecoveryMode?'block':'none'; $('profileName').value=signed?(session.user.user_metadata?.display_name||'Member'):'';
  $('authMode').style.display=signed?'none':'inline'; $('signOut').style.display=signed?'inline-block':'none';
  $('authTitle').textContent=signed?'Account connected':'Sign in to your account';
  $('authHelp').textContent=signed?'Your account is connected to the stromxearn database.':'Use your email to access your personal learning dashboard.';
