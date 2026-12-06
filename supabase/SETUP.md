@@ -8,7 +8,7 @@ STROMXEARN uses the existing Supabase project named `stromx-ai` with separate, p
 - Browser code uses only the publishable key. It is intended to be public; RLS and database grants protect data.
 
 ## Authentication
-Email/password sign-up and sign-in are integrated. In Supabase Dashboard → Authentication → URL Configuration, add this Redirect URL and set it as the Site URL:
+Email/password sign-up, sign-in, password-reset email requests, and editable display names are integrated. In Supabase Dashboard → Authentication → URL Configuration, add this Redirect URL and set it as the Site URL:
 
 `https://ytzsunil7.github.io/stromxearn/`
 
