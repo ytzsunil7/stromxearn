@@ -5,12 +5,14 @@ import { spawnSync } from "node:child_process";
 const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
 const sw = readFileSync(new URL("../sw.js", import.meta.url), "utf8");
 
-for (const id of ["authForm", "home", "activities", "rewards", "history", "admin", "quizModal", "quizSubmit", "practiceModal", "practiceDraft", "practiceSave"]) {
+for (const id of ["authForm", "home", "activities", "rewards", "history", "admin", "quizModal", "quizSubmit", "practiceModal", "practiceDraft", "practiceSave", "practiceSubmit", "practiceSubmissionTitle"]) {
   assert.match(html, new RegExp(`id=["']${id}["']`), `Missing required UI element: ${id}`);
 }
 assert.match(html, /sb_publishable_[A-Za-z0-9_-]+/, "A public publishable key should be configured");
 assert.doesNotMatch(html, /sb_secret_|service_role|SUPABASE_SERVICE_ROLE_KEY/, "A server secret must never appear in browser code");
 assert.match(html, /functions\.invoke\('stromxearn-quiz-submit'/, "The quiz must use the server function");
+assert.match(html, /functions\.invoke\('stromxearn-practice-submit'/, "Practice submissions must use the private server endpoint");
+assert.match(html, /Submitted privately for review\. No points were awarded\./, "Practice submission must not promise points");
 assert.match(html, /learning points were added|learning pts/i, "Learning progress UI should be present");
 assert.match(html, /PASSWORD_RECOVERY/, "Password recovery event must be handled");
 assert.match(html, /passwordRecoveryMode/, "Password recovery UI state must persist through session refresh");
