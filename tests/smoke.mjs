@@ -5,7 +5,7 @@ import { spawnSync } from "node:child_process";
 const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
 const sw = readFileSync(new URL("../sw.js", import.meta.url), "utf8");
 
-for (const id of ["authForm", "home", "activities", "rewards", "history", "admin", "quizModal", "quizSubmit", "practiceModal", "practiceDraft", "practiceSave", "practiceSubmit", "practiceSubmissionTitle", "submission-history"]) {
+for (const id of ["authForm", "home", "activities", "rewards", "history", "admin", "quizModal", "quizSubmit", "practiceModal", "practiceDraft", "practiceSave", "practiceSubmit", "practiceSubmissionTitle", "submission-history", "reviewerStatus", "reviewerQueue", "refreshReviewerQueue"]) {
   assert.match(html, new RegExp(`id=["']${id}["']`), `Missing required UI element: ${id}`);
 }
 assert.match(html, /sb_publishable_[A-Za-z0-9_-]+/, "A public publishable key should be configured");
@@ -22,7 +22,9 @@ assert.match(html, /updateUser\(\{password\}\)/, "Password reset must update the
 assert.match(html, /localStorage\.setItem\(/, "Creative drafts must save locally");
 assert.match(html, /Practice.*no points/, "Practice activities must not imply automatic points");
 assert.match(html, /No reward can currently be redeemed|No cash payouts/i, "Rewards must remain disabled");
-assert.match(sw, /stromxearn-v6/, "Service worker cache must be versioned for this release");
+assert.match(html, /functions\.invoke\('stromxearn-review-queue'/, "Reviewer queue must use the protected server function");
+assert.match(html, /Mark reviewed/, "Reviewer can mark pending work reviewed");
+assert.match(sw, /stromxearn-v7/, "Service worker cache must be versioned for this release");
 
 const scriptMatch = html.match(/<script type="module">([\s\S]*?)<\/script>/);
 assert.ok(scriptMatch, "Module script must exist");
