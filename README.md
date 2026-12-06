@@ -20,6 +20,7 @@ A mobile-first learning and creativity platform with Supabase authentication, se
 
 ## Not yet complete
 - Private practice submission form is connected to the deployed endpoint
+- History page lists each member's own private submissions and current review status
 - Admin roles, trusted reviewer authorization, moderation console and audit trail are not implemented
 - No reviewer can mark submissions reviewed until trusted server-side admin access is configured
 - Supabase Auth Site URL / email redirect allowlist must be confirmed in the Dashboard
