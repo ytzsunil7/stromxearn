@@ -4,7 +4,8 @@ A mobile-first learning and creativity platform with Supabase authentication and
 
 ## Implemented
 - Responsive dashboard and mobile navigation
-- Supabase email/password sign-up and sign-in integration
+- Supabase email/password sign-up, sign-in and password-reset integration
+- Editable member display name
 - User profile creation and private learning history
 - Live activity catalogue from Supabase
 - Three interactive quizzes: Online Safety Basics, Digital Skills Basics, and Privacy Check
