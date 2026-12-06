@@ -22,7 +22,7 @@ assert.match(html, /updateUser\(\{password\}\)/, "Password reset must update the
 assert.match(html, /localStorage\.setItem\(/, "Creative drafts must save locally");
 assert.match(html, /Practice.*no points/, "Practice activities must not imply automatic points");
 assert.match(html, /No reward can currently be redeemed|No cash payouts/i, "Rewards must remain disabled");
-assert.match(sw, /stromxearn-v5/, "Service worker cache must be versioned for this release");
+assert.match(sw, /stromxearn-v6/, "Service worker cache must be versioned for this release");
 
 const scriptMatch = html.match(/<script type="module">([\s\S]*?)<\/script>/);
 assert.ok(scriptMatch, "Module script must exist");
