@@ -21,7 +21,9 @@ A mobile-first learning and creativity platform with Supabase authentication, se
 ## Not yet complete
 - Private practice submission form is connected to the deployed endpoint
 - History page lists each member's own private submissions and current review status
-- Admin roles, trusted reviewer authorization, moderation console and audit trail are not implemented
+- Private server-only reviewer role table and JWT-protected moderation Edge Function are deployed
+- Reviewer workspace checks authorization server-side; no reviewer is enabled by default
+- Only a trusted adult project owner may authorize an adult reviewer; child accounts must not receive reviewer access
 - No reviewer can mark submissions reviewed until trusted server-side admin access is configured
 - Supabase Auth Site URL / email redirect allowlist must be confirmed in the Dashboard
 - Live end-to-end signup, email verification, quiz and submission testing still needs a real browser session
