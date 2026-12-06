@@ -56,7 +56,11 @@ drop policy if exists "Members read own point history" on public.point_events;
 create policy "Members read own point history" on public.point_events
   for select to authenticated using ((select auth.uid()) = user_id);
 
--- Explicit minimal Data API grants. RLS still governs every accessible row.
+-- Remove broad default table grants, then add only the privileges required.
+-- RLS still governs every accessible row.
+revoke all privileges on table public.activities from anon, authenticated;
+revoke all privileges on table public.profiles from anon, authenticated;
+revoke all privileges on table public.point_events from anon, authenticated;
 grant usage on schema public to anon, authenticated;
 grant select on public.activities to anon, authenticated;
 grant select, insert, update on public.profiles to authenticated;
