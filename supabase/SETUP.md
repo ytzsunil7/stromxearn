@@ -1,33 +1,36 @@
 # STROMXEARN backend setup
 
-STROMXEARN is connected to the existing Supabase project named `stromx-ai` using separate, prefixed tables. The unrelated `public.projects` table was left untouched.
+STROMXEARN uses the existing Supabase project named `stromx-ai` with separate, prefixed tables. The unrelated `public.projects` table is not modified.
 
 ## Connected project
 - Project URL: `https://wgznispjtqttdyuptyep.supabase.co`
-- Database tables: `stromxearn_profiles`, `stromxearn_activities`, `stromxearn_point_events`
-- Browser uses the project's publishable key only. It is designed to be public; database security relies on grants and RLS.
+- Tables: `stromxearn_profiles`, `stromxearn_activities`, `stromxearn_point_events`
+- Browser code uses only the publishable key. It is intended to be public; RLS and database grants protect data.
 
 ## Authentication
-The website now supports email/password sign-up and sign-in. For email verification, add this redirect URL in Supabase Dashboard → Authentication → URL Configuration → Redirect URLs:
+Email/password sign-up and sign-in are integrated. In Supabase Dashboard → Authentication → URL Configuration, add this Redirect URL and set it as the Site URL:
 
 `https://ytzsunil7.github.io/stromxearn/`
 
-Set the Site URL to:
+If email confirmation is enabled, new members must verify their email before signing in. The site creates a basic profile after the first authenticated session.
 
-`https://ytzsunil7.github.io/stromxearn/`
+## Learning quiz and points
+- The `stromxearn-quiz-submit` Edge Function is deployed with JWT verification enabled.
+- It verifies the signed-in user on the server and checks the answer server-side.
+- The server reads the point value from `stromxearn_activities`; it never trusts a points amount sent by the browser.
+- A unique database index prevents a second completion award for the same activity and account.
+- Browser clients have SELECT-only access to point history. They cannot write point events.
+- The first working quiz is the Online Safety Basics question in the Daily Learning Quiz activity. Other catalogue activities remain labelled Coming soon until their own validated flows are implemented.
 
-If email confirmation is enabled, new members must verify their email before signing in. The website creates a basic profile on first authenticated session.
-
-## Security model
-- Profiles: members can read/update only their own profile.
-- Activities: active learning/creative/community activities are readable.
+## Security and age safety
+- Profiles: members can read/create/update only their own profile.
+- Activities: active activities are readable.
 - Point history: members can read only their own events.
-- Browser clients cannot create or edit point events. Real point awards are not enabled until a server-side activity validation flow is built and reviewed.
-- No cash payout, payment, or redemption system is included. Cash rewards remain unavailable to minors.
-- Do not collect birth dates or sensitive identity details in this starter schema.
+- No cash payout, payment, redemption, or paid task system is enabled. Points are learning progress only and have no cash value.
+- Do not collect birth dates, identity documents, passwords, OTPs, or other sensitive identity details in the activity flow.
+- Admin permissions must use trusted server-side authorization / `app_metadata`, never user-editable `user_metadata`.
 
 ## Important
-- Never put a Supabase service-role/secret key in GitHub or frontend files.
-- Only the publishable key is used in the browser.
+- Never put a service-role/secret key in GitHub or frontend files.
+- Supabase Edge Functions receive server-side environment variables automatically; the function uses the service-role key only inside the server runtime.
 - Do not grant client write access to point history.
-- Admin roles must use trusted server-side authorization / app_metadata, never user-editable user_metadata.
