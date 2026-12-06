@@ -5,13 +5,18 @@ import { spawnSync } from "node:child_process";
 const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
 const sw = readFileSync(new URL("../sw.js", import.meta.url), "utf8");
 
-for (const id of ["authForm", "home", "activities", "rewards", "history", "admin", "quizModal", "quizSubmit"]) {
+for (const id of ["authForm", "home", "activities", "rewards", "history", "admin", "quizModal", "quizSubmit", "practiceModal", "practiceDraft", "practiceSave"]) {
   assert.match(html, new RegExp(`id=["']${id}["']`), `Missing required UI element: ${id}`);
 }
 assert.match(html, /sb_publishable_[A-Za-z0-9_-]+/, "A public publishable key should be configured");
 assert.doesNotMatch(html, /sb_secret_|service_role|SUPABASE_SERVICE_ROLE_KEY/, "A server secret must never appear in browser code");
 assert.match(html, /functions\.invoke\('stromxearn-quiz-submit'/, "The quiz must use the server function");
 assert.match(html, /learning points were added|learning pts/i, "Learning progress UI should be present");
+assert.match(html, /PASSWORD_RECOVERY/, "Password recovery event must be handled");
+assert.match(html, /passwordRecoveryMode/, "Password recovery UI state must persist through session refresh");
+assert.match(html, /updateUser\(\{password\}\)/, "Password reset must update the authenticated user");
+assert.match(html, /localStorage\.setItem\(/, "Creative drafts must save locally");
+assert.match(html, /Practice.*no points/, "Practice activities must not imply automatic points");
 assert.match(html, /No reward can currently be redeemed|No cash payouts/i, "Rewards must remain disabled");
 assert.match(sw, /stromxearn-v3/, "Service worker cache must be versioned for this release");
 
