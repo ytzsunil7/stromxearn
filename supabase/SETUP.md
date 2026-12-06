@@ -20,7 +20,7 @@ If email confirmation is enabled, new members must verify their email before sig
 - The server reads the point value from `stromxearn_activities`; it never trusts a points amount sent by the browser.
 - A unique database index prevents a second completion award for the same activity and account.
 - Browser clients have SELECT-only access to point history. They cannot write point events.
-- The first working quiz is the Online Safety Basics question in the Daily Learning Quiz activity. Other catalogue activities remain labelled Coming soon until their own validated flows are implemented.
+- Three working one-question quizzes are available: Online Safety Basics, Digital Skills Basics, and Privacy Check. Creative and community activities remain labelled Coming soon until their own validated flows are implemented.
 
 ## Security and age safety
 - Profiles: members can read/create/update only their own profile.
