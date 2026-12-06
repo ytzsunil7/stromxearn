@@ -31,7 +31,11 @@ If email confirmation is enabled, new members must verify their email before sig
 - Browser clients have SELECT-only access. They cannot insert directly, edit, delete, change status, or award points.
 - The endpoint does not award points. The practice dialog is connected to this endpoint and preserves the local draft after submission.
 - The History page shows the signed-in member's own submissions and pending/reviewed status.
-- Trusted reviewer roles and a moderation console are not yet configured.
+- A private `stromxearn_private.reviewer_roles` table controls reviewer access; it is not exposed to browser roles.
+- The `stromxearn-review-queue` Edge Function is deployed with JWT verification enabled. It checks the signed-in, verified-email user's private reviewer role on every request.
+- Authorized adult reviewers can view up to 50 pending submissions and mark one as reviewed. The endpoint does not award points, publish content, or expose reviewer controls to ordinary members.
+- No reviewer account is enabled automatically. A trusted adult project owner must explicitly authorize an adult reviewer through a secure server-side process; do not authorize child accounts.
+- Reviewers should only handle submissions for a legitimate safety/moderation purpose and should not copy or publicly share member content.
 
 ## Security and age safety
 - Profiles: members can read/create/update only their own profile.
