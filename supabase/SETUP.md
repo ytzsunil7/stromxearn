@@ -50,3 +50,7 @@ If email confirmation is enabled, new members must verify their email before sig
 - Never put a service-role/secret key in GitHub or frontend files.
 - Supabase Edge Functions receive server-side environment variables automatically; the function uses the service-role key only inside the server runtime.
 - Do not grant client write access to point history or submissions.
+
+### One remaining dashboard security setting
+
+Supabase Security Advisor currently reports **Leaked Password Protection Disabled**. In the Supabase Dashboard, open **Authentication → Security and Protection** (the exact menu label may vary), enable leaked-password protection, and save. This is a dashboard-only setting; it cannot safely be enabled by the app's browser code. Recheck the Security Advisor afterward.
