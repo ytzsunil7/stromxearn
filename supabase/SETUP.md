@@ -4,7 +4,7 @@ STROMXEARN uses the existing Supabase project named `stromx-ai` with separate, p
 
 ## Connected project
 - Project URL: `https://wgznispjtqttdyuptyep.supabase.co`
-- Tables: `stromxearn_profiles`, `stromxearn_activities`, `stromxearn_point_events`
+- Tables: `stromxearn_profiles`, `stromxearn_activities`, `stromxearn_point_events`, `stromxearn_submissions`
 - Browser code uses only the publishable key. It is intended to be public; RLS and database grants protect data.
 
 ## Authentication
@@ -20,17 +20,28 @@ If email confirmation is enabled, new members must verify their email before sig
 - The server reads the point value from `stromxearn_activities`; it never trusts a points amount sent by the browser.
 - A unique database index prevents a second completion award for the same activity and account.
 - Browser clients have SELECT-only access to point history. They cannot write point events.
-- Three working one-question quizzes are available: Online Safety Basics, Digital Skills Basics, and Privacy Check. Creative and community activities remain labelled Coming soon until their own validated flows are implemented.
+- Three one-question quizzes are available: Online Safety Basics, Digital Skills Basics, and Privacy Check.
+
+## Private practice submissions
+- The `stromxearn-practice-submit` Edge Function is deployed with JWT verification enabled.
+- It accepts only the `idea`, `plan`, and `kind` practice activities from users with verified email addresses.
+- Title length is 3–80 characters; response length is 20–1,500 characters.
+- Obvious URLs, email addresses, and phone-number-like strings are rejected.
+- Submissions are stored as `pending` and are visible only to their owner through RLS.
+- Browser clients have SELECT-only access. They cannot insert directly, edit, delete, change status, or award points.
+- The endpoint does not award points. The frontend has not yet been connected to this endpoint.
+- Trusted reviewer roles and a moderation console are not yet configured.
 
 ## Security and age safety
 - Profiles: members can read/create/update only their own profile.
 - Activities: active activities are readable.
 - Point history: members can read only their own events.
+- Submissions: members can read only their own submissions; inserts are server-side only.
 - No cash payout, payment, redemption, or paid task system is enabled. Points are learning progress only and have no cash value.
-- Do not collect birth dates, identity documents, passwords, OTPs, or other sensitive identity details in the activity flow.
+- Do not collect birth dates, identity documents, passwords, OTPs, contact details, or other sensitive identity details in the activity flow.
 - Admin permissions must use trusted server-side authorization / `app_metadata`, never user-editable `user_metadata`.
 
 ## Important
 - Never put a service-role/secret key in GitHub or frontend files.
 - Supabase Edge Functions receive server-side environment variables automatically; the function uses the service-role key only inside the server runtime.
-- Do not grant client write access to point history.
+- Do not grant client write access to point history or submissions.
