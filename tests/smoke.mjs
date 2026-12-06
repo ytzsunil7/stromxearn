@@ -1,0 +1,26 @@
+import assert from "node:assert/strict";
+import { readFileSync, writeFileSync, unlinkSync } from "node:fs";
+import { spawnSync } from "node:child_process";
+
+const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
+const sw = readFileSync(new URL("../sw.js", import.meta.url), "utf8");
+
+for (const id of ["authForm", "home", "activities", "rewards", "history", "admin", "quizModal", "quizSubmit"]) {
+  assert.match(html, new RegExp(`id=["']${id}["']`), `Missing required UI element: ${id}`);
+}
+assert.match(html, /sb_publishable_[A-Za-z0-9_-]+/, "A public publishable key should be configured");
+assert.doesNotMatch(html, /sb_secret_|service_role|SUPABASE_SERVICE_ROLE_KEY/, "A server secret must never appear in browser code");
+assert.match(html, /functions\.invoke\('stromxearn-quiz-submit'/, "The quiz must use the server function");
+assert.match(html, /learning points were added|learning pts/i, "Learning progress UI should be present");
+assert.match(html, /No reward can currently be redeemed|No cash payouts/i, "Rewards must remain disabled");
+assert.match(sw, /stromxearn-v3/, "Service worker cache must be versioned for this release");
+
+const scriptMatch = html.match(/<script type="module">([\s\S]*?)<\/script>/);
+assert.ok(scriptMatch, "Module script must exist");
+const temp = new URL("./.tmp-index-module.mjs", import.meta.url);
+writeFileSync(temp, scriptMatch[1]);
+const syntax = spawnSync(process.execPath, ["--check", temp.pathname], { encoding: "utf8" });
+unlinkSync(temp);
+assert.equal(syntax.status, 0, `Frontend JavaScript syntax check failed:\n${syntax.stderr}`);
+
+console.log("STROMXEARN smoke tests passed.");
