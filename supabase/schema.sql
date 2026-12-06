@@ -33,9 +33,21 @@ create table if not exists public.stromxearn_point_events (
   created_at timestamptz not null default now()
 );
 
+-- Private creative/community submissions. No client-side status or point writes.
+create table if not exists public.stromxearn_submissions (
+  id uuid primary key default gen_random_uuid(),
+  user_id uuid not null references auth.users(id) on delete cascade,
+  activity_id text not null references public.stromxearn_activities(id) on delete restrict,
+  title text not null check (char_length(title) between 3 and 80),
+  content text not null check (char_length(content) between 20 and 1500),
+  status text not null default 'pending' check (status in ('pending','reviewed')),
+  created_at timestamptz not null default now()
+);
+
 alter table public.stromxearn_profiles enable row level security;
 alter table public.stromxearn_activities enable row level security;
 alter table public.stromxearn_point_events enable row level security;
+alter table public.stromxearn_submissions enable row level security;
 
 drop policy if exists "STROMXEARN members read own profile" on public.stromxearn_profiles;
 create policy "STROMXEARN members read own profile" on public.stromxearn_profiles
@@ -58,19 +70,25 @@ drop policy if exists "STROMXEARN members read own point history" on public.stro
 create policy "STROMXEARN members read own point history" on public.stromxearn_point_events
   for select to authenticated using ((select auth.uid()) = user_id);
 
--- One verified completion per account per activity. The Edge Function is the
--- only writer for point events; clients never receive INSERT/UPDATE/DELETE.
+drop policy if exists "STROMXEARN members read own submissions" on public.stromxearn_submissions;
+create policy "STROMXEARN members read own submissions" on public.stromxearn_submissions
+  for select to authenticated using ((select auth.uid()) = user_id);
+
 create unique index if not exists stromxearn_one_completion_per_activity
   on public.stromxearn_point_events (user_id, activity_id)
   where activity_id is not null and event_type = 'activity_completion';
+create index if not exists stromxearn_submissions_user_created
+  on public.stromxearn_submissions (user_id, created_at desc);
 
 revoke all privileges on table public.stromxearn_activities from anon, authenticated;
 revoke all privileges on table public.stromxearn_profiles from anon, authenticated;
 revoke all privileges on table public.stromxearn_point_events from anon, authenticated;
+revoke all privileges on table public.stromxearn_submissions from anon, authenticated;
 grant usage on schema public to anon, authenticated;
 grant select on public.stromxearn_activities to anon, authenticated;
 grant select, insert, update on public.stromxearn_profiles to authenticated;
 grant select on public.stromxearn_point_events to authenticated;
+grant select on public.stromxearn_submissions to authenticated;
 
 insert into public.stromxearn_activities (id,title,category,description,points,icon)
 values
