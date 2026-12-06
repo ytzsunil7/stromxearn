@@ -1,6 +1,6 @@
 # stromxearn
 
-A mobile-first learning and creativity platform with Supabase authentication and a server-verified learning quiz.
+A mobile-first learning and creativity platform with Supabase authentication, server-verified quizzes, and a private practice-submission queue.
 
 ## Implemented
 - Responsive dashboard and mobile navigation
@@ -10,24 +10,29 @@ A mobile-first learning and creativity platform with Supabase authentication and
 - Live activity catalogue from Supabase
 - Three interactive quizzes: Online Safety Basics, Digital Skills Basics, and Privacy Check
 - Private creative practice drafts for idea, content-planning and offline kindness activities; drafts stay in the current browser and do not earn points
-- Creative/community activities are clearly labelled as practice-only until a server-reviewed completion flow is implemented
-- Server-side answer validation and point awarding through a JWT-protected Supabase Edge Function
-- Database uniqueness protection against duplicate completion awards
+- JWT-protected quiz endpoint with server-side answer validation and point awarding
+- JWT-protected practice-submission endpoint; verified members can submit private creative/community work for a pending review queue
+- Submissions are private to their owner, validated for length, and reject obvious contact details/links
+- Client accounts cannot change submission status or write point events
+- Database uniqueness protection against duplicate quiz completion awards
 - Rewards preview with redemption disabled
 - PWA manifest, icon and service worker
 
 ## Not yet complete
+- The private submission endpoint is deployed, but the frontend form is not connected yet
+- Admin roles, trusted reviewer authorization, moderation console and audit trail are not implemented
+- No reviewer can mark submissions reviewed until trusted server-side admin access is configured
 - Supabase Auth Site URL / email redirect allowlist must be confirmed in the Dashboard
-- Live end-to-end signup, email verification and quiz testing still needs a real browser session
-- Remaining learning/creative/community activities need their own validated completion flows
-- Admin roles, moderation console and audit trail are not implemented
+- Live end-to-end signup, email verification, quiz and submission testing still needs a real browser session
 - Leaked-password protection is currently disabled in Supabase Auth and needs a Dashboard setting change
 - No reward redemption or cash payout system exists
 
 ## Safety and privacy
 - Learning points are progress indicators only; they are not money and cannot be redeemed.
 - No cash payouts, paid surveys, gambling, or external reward integrations are enabled.
-- Do not request passwords, OTPs, payment to unlock tasks, identity documents, or unnecessary sensitive information.
+- Do not submit passwords, OTPs, contact details, links, identity documents, or sensitive personal information.
+- Creative/community submissions remain private to the submitting account; they are not publicly posted.
+- Submission review does not automatically award points.
 - Admin authorization must be enforced server-side using trusted claims, never user-editable profile metadata.
 - Keep Supabase service-role/secret keys only in server-side function secrets. Never commit them or place them in browser code.
 
