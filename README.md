@@ -7,7 +7,7 @@ A mobile-first learning and creativity platform with Supabase authentication and
 - Supabase email/password sign-up and sign-in integration
 - User profile creation and private learning history
 - Live activity catalogue from Supabase
-- One interactive Online Safety Basics quiz
+- Three interactive quizzes: Online Safety Basics, Digital Skills Basics, and Privacy Check
 - Server-side answer validation and point awarding through a JWT-protected Supabase Edge Function
 - Database uniqueness protection against duplicate completion awards
 - Rewards preview with redemption disabled
