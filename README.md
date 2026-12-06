@@ -1,37 +1,39 @@
 # stromxearn
 
-A mobile-first prototype for discovering age-appropriate learning, creative and community activities.
+A mobile-first learning and creativity platform with Supabase authentication and a server-verified learning quiz.
 
-## Current status
+## Implemented
+- Responsive dashboard and mobile navigation
+- Supabase email/password sign-up and sign-in integration
+- User profile creation and private learning history
+- Live activity catalogue from Supabase
+- One interactive Online Safety Basics quiz
+- Server-side answer validation and point awarding through a JWT-protected Supabase Edge Function
+- Database uniqueness protection against duplicate completion awards
+- Rewards preview with redemption disabled
+- PWA manifest, icon and service worker
 
-This repository contains a frontend prototype in `index.html`:
-- Responsive dashboard and navigation
-- Demo activities with category filters
-- Demo points and activity history (in-memory only)
-- Rewards preview with all redemption disabled
-- Admin setup checklist (not a real admin console)
+## Not yet complete
+- Supabase Auth Site URL / email redirect allowlist must be confirmed in the Dashboard
+- Live end-to-end signup, email verification and quiz testing still needs a real browser session
+- Remaining learning/creative/community activities need their own validated completion flows
+- Admin roles, moderation console and audit trail are not implemented
+- Leaked-password protection is currently disabled in Supabase Auth and needs a Dashboard setting change
+- No reward redemption or cash payout system exists
 
-## Important safety and product notes
+## Safety and privacy
+- Learning points are progress indicators only; they are not money and cannot be redeemed.
+- No cash payouts, paid surveys, gambling, or external reward integrations are enabled.
+- Do not request passwords, OTPs, payment to unlock tasks, identity documents, or unnecessary sensitive information.
+- Admin authorization must be enforced server-side using trusted claims, never user-editable profile metadata.
+- Keep Supabase service-role/secret keys only in server-side function secrets. Never commit them or place them in browser code.
 
-- Demo points have no cash value and are not redeemable.
-- No cash payouts, paid surveys, or external reward integrations are enabled.
-- Minors must only see age-appropriate features. Any future age-restricted rewards must be unavailable to minors and handled with appropriate age verification and legal review.
-- Never ask users for passwords, OTPs, payment to unlock tasks, or unnecessary sensitive information.
-- Admin permissions must be enforced server-side; hiding frontend controls is not security.
+## Stack
+- Frontend: HTML, CSS and JavaScript
+- Backend: Supabase Auth, PostgreSQL and Edge Functions
+- Hosting target: GitHub Pages
 
-## Planned technical direction
+## Project URL
+https://ytzsunil7.github.io/stromxearn/
 
-- Frontend: HTML, CSS and JavaScript (prototype)
-- Backend: Supabase Auth + PostgreSQL (not configured)
-- Hosting: Vercel or Render (not deployed)
-
-Before adding a backend:
-1. Define privacy, moderation, age and reward eligibility policies.
-2. Enable Row Level Security on every exposed database table.
-3. Keep service-role keys and all secrets on the server only.
-4. Implement trusted server-side admin authorization.
-5. Test authentication, access controls and data deletion flows.
-
-## Run locally
-
-Open `index.html` in a modern browser. No build step is required for this prototype.
+See `supabase/SETUP.md` for the connected backend details and remaining dashboard configuration.
