@@ -9,6 +9,8 @@ A mobile-first learning and creativity platform with Supabase authentication and
 - User profile creation and private learning history
 - Live activity catalogue from Supabase
 - Three interactive quizzes: Online Safety Basics, Digital Skills Basics, and Privacy Check
+- Private creative practice drafts for idea, content-planning and offline kindness activities; drafts stay in the current browser and do not earn points
+- Creative/community activities are clearly labelled as practice-only until a server-reviewed completion flow is implemented
 - Server-side answer validation and point awarding through a JWT-protected Supabase Edge Function
 - Database uniqueness protection against duplicate completion awards
 - Rewards preview with redemption disabled
