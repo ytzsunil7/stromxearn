@@ -11,30 +11,99 @@
 </style></head>
 <body><div class="shell">
 <aside class="sidebar"><div><div class="brand">stromx<span>earn</span></div><div class="tag">LEARN · CREATE · GROW</div></div><nav class="nav"><small>Workspace</small><button class="active" data-page="home">⌂ &nbsp; Overview</button><button data-page="activities">▤ &nbsp; Activities</button><button data-page="rewards">◇ &nbsp; Rewards</button><button data-page="history">◷ &nbsp; History</button><small style="margin-top:18px">Manage</small><button data-page="admin">⚙ &nbsp; Admin preview</button></nav><div class="side-note">A safer way to explore learning, creativity and reward opportunities. Availability varies by age and region.</div></aside>
-<main class="main"><header class="topbar"><div class="welcome">Welcome to stromxearn</div><div class="avatar">S</div></header><div class="content">
+<main class="main"><header class="topbar"><div class="welcome" id="welcomeText">Welcome to stromxearn</div><div style="display:flex;align-items:center;gap:10px"><button class="btn secondary" id="authToggle">Sign in</button><div class="avatar" id="avatar">S</div></div></header><div class="content">
+<div class="card" id="authPanel" style="margin-bottom:22px">
+ <div class="section-head" style="margin-top:0"><h3 id="authTitle">Sign in to your account</h3><button class="link" id="authMode">Create account</button></div>
+ <p class="sub" id="authHelp" style="margin-bottom:14px">Use your email to access your personal learning dashboard.</p>
+ <form id="authForm" style="display:grid;gap:10px;max-width:460px">
+  <input id="displayName" autocomplete="name" placeholder="Display name (for new accounts)" maxlength="40" style="padding:12px;border:1px solid var(--line);border-radius:9px">
+  <input id="email" type="email" autocomplete="email" placeholder="Email address" required style="padding:12px;border:1px solid var(--line);border-radius:9px">
+  <input id="password" type="password" autocomplete="current-password" placeholder="Password (at least 8 characters)" minlength="8" required style="padding:12px;border:1px solid var(--line);border-radius:9px">
+  <button class="btn" id="authSubmit" type="submit" style="justify-self:start">Sign in</button>
+  <p id="authMessage" role="status" style="margin:0;color:#61717b;font-size:12px"></p>
+ </form>
+ <button class="link" id="signOut" style="display:none;padding:12px 0 0">Sign out</button>
+ <p style="font-size:11px;color:#7b8790;margin:12px 0 0">Only use an account you are allowed to create. Ask a parent or guardian before signing up if required in your region. Never share your password or OTP.</p>
+</div>
 <section class="page active" id="home"><div class="eyebrow">Your workspace</div><h1 class="heading">Good day. Ready to grow?</h1><p class="sub">Explore useful activities, build skills and track your progress.</p><div class="hero"><div><div class="pill">✦ YOUR PROGRESS STARTS HERE</div><h2>Small steps. Real skills.</h2><p>Learn something new, create content and take part in age-appropriate activities at your own pace.</p></div><div class="hero-mark">s.</div></div><div class="stats"><div class="stat"><label>Demo points</label><strong id="balance">120</strong><em>Practice balance</em></div><div class="stat"><label>Activities completed</label><strong id="completed">0</strong><em>Keep learning</em></div><div class="stat"><label>Current level</label><strong>Starter</strong><em>First steps</em></div></div><div class="section-head"><h3>Recommended activities</h3><button class="link" data-goto="activities">View all →</button></div><div class="cards" id="featured"></div><div class="notice"><b>Important:</b> This is a prototype. Points are sample/demo points only and have no cash value. No payouts, paid surveys or real rewards are enabled. Never pay money to unlock a task or share passwords, OTPs or sensitive information.</div></section>
 <section class="page" id="activities"><div class="eyebrow">Discover</div><h1 class="heading">Activities</h1><p class="sub">Choose a safe activity to learn, practise or create.</p><div class="filters"><button class="active" data-filter="All">All</button><button data-filter="Learning">Learning</button><button data-filter="Creative">Creative</button><button data-filter="Community">Community</button></div><div class="cards" id="activity-list"></div><div class="notice">Only take part in activities suitable for your age. Ask a parent or guardian before sharing content publicly or joining an external service.</div></section>
 <section class="page" id="rewards"><div class="eyebrow">Your progress</div><h1 class="heading">Rewards centre</h1><p class="sub">A preview of reward categories planned for a future, verified programme.</p><div class="reward-grid"><div class="card reward"><div class="ico">🎁</div><div><h4>Digital rewards</h4><p>Planned · Not available yet</p></div><button class="btn secondary" disabled>Coming soon</button></div><div class="card reward"><div class="ico">🏷️</div><div><h4>Shopping vouchers</h4><p>Planned · Eligibility rules apply</p></div><button class="btn secondary" disabled>Coming soon</button></div><div class="card reward"><div class="ico">⭐</div><div><h4>Premium membership</h4><p>Planned · Details to be announced</p></div><button class="btn secondary" disabled>Coming soon</button></div><div class="card reward"><div class="ico">₹</div><div><h4>Cash rewards</h4><p>Adults only where legally permitted; not enabled</p></div><button class="btn secondary" disabled>Unavailable</button></div></div><div class="notice">No reward can currently be redeemed. Any future rewards will have clear terms, age checks and regional eligibility requirements.</div></section>
 <section class="page" id="history"><div class="eyebrow">Your activity</div><h1 class="heading">History</h1><p class="sub">Your completed demo activities appear here.</p><div class="card" style="padding:0;overflow:auto"><table class="table"><thead><tr><th>Activity</th><th>Category</th><th>Points</th><th>Status</th></tr></thead><tbody id="history-body"><tr><td colspan="4" class="empty">No activities completed yet.</td></tr></tbody></table></div></section>
 <section class="page" id="admin"><div class="eyebrow">Management</div><h1 class="heading">Admin preview</h1><p class="sub">This screen is a visual preview only, not a secured admin console.</p><div class="admin-box"><h3>Platform setup checklist</h3><p>✓ Frontend prototype and navigation</p><p>✓ Demo activity catalogue</p><p>□ Supabase authentication and database</p><p>□ Server-side admin roles and access checks</p><p>□ Activity review and moderation workflow</p><p>□ Age-aware reward eligibility and privacy controls</p><p>□ Secure reward provider integration (if approved)</p><div class="notice">Admin access must be protected on the server. Do not rely on hiding a page or button in the browser. Never store API keys or service-role secrets in frontend code.</div></div></section>
 </div><nav class="mobile-nav"><button class="active" data-page="home"><span>⌂</span>Home</button><button data-page="activities"><span>▤</span>Tasks</button><button data-page="rewards"><span>◇</span>Rewards</button><button data-page="history"><span>◷</span>History</button><button data-page="admin"><span>⚙</span>Admin</button></nav></main></div>
-<script>
-const activities=[
-{id:'learn',title:'Daily learning quiz',category:'Learning',desc:'Answer a short general-knowledge question and review the explanation.',points:20,icon:'📘'},
-{id:'skill',title:'Learn a digital skill',category:'Learning',desc:'Explore a beginner-friendly lesson about online safety or technology.',points:25,icon:'🧠'},
-{id:'idea',title:'Creative idea challenge',category:'Creative',desc:'Write an original idea for a story, game or helpful project.',points:30,icon:'✍️'},
-{id:'plan',title:'Content planning practice',category:'Creative',desc:'Make a simple outline for an original video or educational post.',points:25,icon:'🎬'},
-{id:'kind',title:'Community kindness challenge',category:'Community',desc:'Think of one helpful action you can take offline in your community.',points:15,icon:'🌱'},
-{id:'privacy',title:'Online privacy check',category:'Learning',desc:'Review a short checklist for keeping personal information safe.',points:20,icon:'🔒'}];
-let balance=120,completed=new Set(),history=[];
-function card(a){return '<article class="task"><div class="ico">'+a.icon+'</div><h4>'+a.title+'</h4><p>'+a.desc+'</p><div class="meta"><span class="points">+'+a.points+' demo pts</span><button class="btn" '+(completed.has(a.id)?'disabled':'')+' onclick="completeTask(\''+a.id+'\')">'+(completed.has(a.id)?'Completed':'Start activity')+'</button></div></article>'}
-function render(){document.getElementById('featured').innerHTML=activities.slice(0,3).map(card).join('');document.getElementById('activity-list').innerHTML=activities.filter(a=>activeFilter==='All'||a.category===activeFilter).map(card).join('');document.getElementById('balance').textContent=balance;document.getElementById('completed').textContent=completed.size;document.getElementById('history-body').innerHTML=history.length?history.map(h=>'<tr><td>'+h.title+'</td><td>'+h.category+'</td><td>+'+h.points+'</td><td>Completed</td></tr>').join(''):'<tr><td colspan="4" class="empty">No activities completed yet.</td></tr>'}
-let activeFilter='All';
-function completeTask(id){const a=activities.find(x=>x.id===id);if(!a||completed.has(id))return;completed.add(id);balance+=a.points;history.unshift(a);render();alert('Activity marked complete. Demo points added — these points have no cash value.')}
+<script type="module">
+import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.57.0';
+const SUPABASE_URL = 'https://wgznispjtqttdyuptyep.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_9csB00bYZjziw-FJTYfm3A_VJA3n0vA';
+const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
+const $ = id => document.getElementById(id);
+let session = null, isSignup = false, activeFilter = 'All', activities = [], completed = new Set(), history = [];
+let balance = 0;
+function message(text, bad=false){ $('authMessage').textContent=text; $('authMessage').style.color=bad?'#b54747':'#46785f'; }
+function setAuthMode(signup){
+ isSignup=signup; $('authTitle').textContent=signup?'Create your account':'Sign in to your account';
+ $('authSubmit').textContent=signup?'Create account':'Sign in'; $('authMode').textContent=signup?'I already have an account':'Create account';
+ $('displayName').style.display=signup?'block':'none'; $('password').autocomplete=signup?'new-password':'current-password';
+ $('authHelp').textContent=signup?'Create an account to save your learning progress.':'Use your email to access your personal learning dashboard.';
+}
+$('authMode').addEventListener('click',()=>setAuthMode(!isSignup));
+$('authToggle').addEventListener('click',()=>{$('authPanel').scrollIntoView({behavior:'smooth'});$('email').focus()});
+$('authForm').addEventListener('submit',async e=>{
+ e.preventDefault(); $('authSubmit').disabled=true; message('Please wait…');
+ try {
+  const email=$('email').value.trim(), password=$('password').value;
+  if(isSignup){
+   const name=$('displayName').value.trim()||'Member';
+   const {data,error}=await supabase.auth.signUp({email,password,options:{data:{display_name:name},emailRedirectTo:'https://ytzsunil7.github.io/stromxearn/'}});
+   if(error) throw error;
+   if(data.session){session=data.session;message('Account created. You are signed in.');}
+   else message('Account created. Check your email for the verification link, then sign in.');
+  } else {
+   const {data,error}=await supabase.auth.signInWithPassword({email,password});
+   if(error) throw error; session=data.session; message('Signed in successfully.');
+  }
+ } catch(err){message(err.message||'Could not complete sign-in.',true);}
+ finally {$('authSubmit').disabled=false; await refreshSession();}
+});
+$('signOut').addEventListener('click',async()=>{await supabase.auth.signOut();session=null;await refreshSession();message('You have signed out.');});
+supabase.auth.onAuthStateChange((_event,newSession)=>{session=newSession;setTimeout(refreshSession,0);});
+async function refreshSession(){
+ const {data}=await supabase.auth.getSession(); session=data.session;
+ const signed=!!session; $('authPanel').querySelector('form').style.display=signed?'none':'grid';
+ $('authMode').style.display=signed?'none':'inline'; $('signOut').style.display=signed?'inline-block':'none';
+ $('authTitle').textContent=signed?'Account connected':'Sign in to your account';
+ $('authHelp').textContent=signed?'Your account is connected to the stromxearn database.':'Use your email to access your personal learning dashboard.';
+ $('authToggle').textContent=signed?'Account':'Sign in'; $('welcomeText').textContent=signed?'Welcome, '+(session.user.user_metadata?.display_name||session.user.email?.split('@')[0]||'Member'):'Welcome to stromxearn';
+ $('avatar').textContent=signed?(session.user.email||'S').slice(0,1).toUpperCase():'S';
+ await loadData();
+}
+async function loadData(){
+ try {
+  const {data:acts,error:ae}=await supabase.from('stromxearn_activities').select('id,title,category,description,points,icon').eq('is_active',true).order('title');
+  if(ae) throw ae; activities=acts||[];
+  if(session){
+   const uid=session.user.id;
+   const {data:p}=await supabase.from('stromxearn_profiles').select('display_name').eq('id',uid).maybeSingle();
+   if(!p){await supabase.from('stromxearn_profiles').insert({id:uid,display_name:session.user.user_metadata?.display_name||'Member'});}
+   const {data:events,error:pe}=await supabase.from('stromxearn_point_events').select('id,activity_id,points,event_type,created_at').eq('user_id',uid).order('created_at',{ascending:false}).limit(50);
+   if(pe) throw pe; history=events||[]; balance=history.reduce((sum,x)=>sum+x.points,0);
+  } else {history=[];balance=0;}
+  $('balance').textContent=balance; $('completed').textContent=history.length;
+  render();
+ } catch(err){message('Database connection: '+(err.message||'please try again'),true);render();}
+}
+function card(a){return '<article class="task"><div class="ico">'+escapeHtml(a.icon||'📘')+'</div><h4>'+escapeHtml(a.title)+'</h4><p>'+escapeHtml(a.description||'')+'</p><div class="meta"><span class="points">'+Number(a.points||0)+' learning pts*</span><button class="btn secondary" disabled>Learning activity</button></div></article>'}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function render(){
+ $('featured').innerHTML=activities.slice(0,3).map(card).join('')||'<div class="empty">Activities will appear here once connected.</div>';
+ $('activity-list').innerHTML=activities.filter(a=>activeFilter==='All'||a.category===activeFilter).map(card).join('')||'<div class="empty">No activities in this category yet.</div>';
+ $('balance').textContent=balance; $('completed').textContent=history.length;
+ $('history-body').innerHTML=history.length?history.map(h=>'<tr><td>'+escapeHtml(h.activity_id||'Activity')+'</td><td>Learning</td><td>+'+Number(h.points)+'</td><td>'+escapeHtml(h.event_type)+'</td></tr>').join(''):'<tr><td colspan="4" class="empty">No points history yet.</td></tr>';
+}
 function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===id));window.scrollTo(0,0)}
 document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
 document.querySelectorAll('[data-goto]').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.goto)));
 document.querySelectorAll('[data-filter]').forEach(b=>b.addEventListener('click',()=>{activeFilter=b.dataset.filter;document.querySelectorAll('[data-filter]').forEach(x=>x.classList.toggle('active',x===b));render()}));
-render();
-if ("serviceWorker" in navigator) { window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => {})); }
+setAuthMode(false); refreshSession();
+if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));}
 </script></body></html>
